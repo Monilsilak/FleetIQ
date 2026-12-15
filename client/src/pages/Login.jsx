@@ -40,14 +40,14 @@ export default function Login() {
         </form>
         <p className="text-sm text-slate-500">New here? <Link className="font-semibold underline" to="/register">Create an account</Link></p>
       </div>
-      <div className="card text-sm">
+      {/* <div className="card text-sm">
         <div className="mb-2 font-semibold">Demo accounts (after <code>npm run seed</code>)</div>
         <div className="flex flex-wrap gap-2">
           {DEMOS.map(([role, email, password]) => (
             <button key={role} type="button" className="btn-ghost !py-1" onClick={() => setForm({ email, password })}>{role}</button>
           ))}
         </div>
-      </div>
+      </div> */}
     </div>
   );
 }
