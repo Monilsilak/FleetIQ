@@ -1,0 +1,36 @@
+# Render Blueprint: New > Blueprint > pick this repo. Creates the backend web service.
+# Values marked sync:false are asked for in the Render dashboard (they are secrets or depend on your accounts).
+services:
+  - type: web
+    name: fleetiq-api
+    runtime: docker
+    dockerfilePath: ./server/Dockerfile
+    dockerContext: ./server
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_URL            # your Netlify address, https, no trailing slash
+        sync: false
+      - key: MONGO_URI             # MongoDB Atlas connection string ending in /fleet_rental
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: CLOUDINARY_URL        # cloudinary://API_KEY:API_SECRET@CLOUD_NAME
+        sync: false
+      - key: BOOTSTRAP_ADMIN_EMAIL     # creates the first admin once, only if no admin exists
+        sync: false
+      - key: BOOTSTRAP_ADMIN_PASSWORD
+        sync: false
+      - key: RAZORPAY_KEY_ID           # optional: leave empty for simulated payments
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+      - key: UPLOAD_DIR
+        value: /app/uploads
